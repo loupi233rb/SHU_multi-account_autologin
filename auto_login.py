@@ -50,7 +50,8 @@ def run_cmd(cmd, shell=False):
         errors="ignore",
         shell=shell
     )
-    if p.stderr!="":
+    # use returncode rather than stderr
+    if p.returncode != 0:
         print("\ncmd ERROR: \n"+p.stderr+"\n")
     return p.returncode, p.stdout, p.stderr
 
@@ -79,6 +80,7 @@ def discover_portal_info(iface):
     cmd = [
         "mwan3","use",iface,
         "curl",
+        "-sS",
         "--max-time", "8",
         "-c", cookie_file,   # 保存服务端 set-cookie（含 JSESSIONID）
         "-b", cookie_file,   # 如果之前已有 cookie，顺便带上
